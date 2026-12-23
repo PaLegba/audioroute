@@ -853,3 +853,13 @@ make clean && make -j4
   ALSA-схема, задержка, архитектурные решения.
 - [README.md](README.md) - English guide.
 - [USAGE_EXAMPLE.RU.md](USAGE_EXAMPLE.RU.md) - первый рабочий сценарий.
+
+## Лицензия
+
+audioroute for alsa распространяется по двойной лицензии:
+
+- GNU General Public License version 3 (GPL-3.0) - для общего использования;
+- BSD 3-Clause License - для автора и отдельно согласованных случаев.
+
+См. [LICENSE](LICENSE), [LICENSE.GPL-3.0](LICENSE.GPL-3.0) и
+[LICENSE.BSD-3-Clause](LICENSE.BSD-3-Clause).

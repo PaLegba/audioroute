@@ -1,0 +1,18 @@
+audioroute for alsa - licensing
+
+Copyright (c) 2026 PaLegba
+
+The project is dual-licensed:
+
+1. General public license: GNU General Public License version 3 (GPL-3.0).
+   This is the default license for general use.
+   Full text: LICENSE.GPL-3.0.
+
+2. Alternative license: BSD 3-Clause License.
+   This license is available to the original author (PaLegba) and to third
+   parties by separate written agreement. Each such case is discussed
+   individually (for example, a FreeBSD/ALSA port).
+   Full text: LICENSE.BSD-3-Clause.
+
+Vendored components in vendor/ keep their own licenses; see the LICENSE files
+and VENDOR.md files in those directories.

@@ -848,3 +848,13 @@ Before the first `arouted` start, stop the old `alsa-watchdog` and
   ALSA topology, latency, and architectural decisions.
 - [USAGE_EXAMPLE.md](USAGE_EXAMPLE.md) - first working scenario.
 - [README.RU.md](README.RU.md) - Russian translation.
+
+## License
+
+audioroute for alsa is dual-licensed:
+
+- GNU General Public License version 3 (GPL-3.0) for general use;
+- BSD 3-Clause License for the original author and separately agreed cases.
+
+See [LICENSE](LICENSE), [LICENSE.GPL-3.0](LICENSE.GPL-3.0), and
+[LICENSE.BSD-3-Clause](LICENSE.BSD-3-Clause).
