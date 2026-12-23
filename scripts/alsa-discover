@@ -1,0 +1,3 @@
+#!/bin/sh
+# analogue of alsa-discover: machine-readable playback/capture PCM list
+exec aroute devices "$@"

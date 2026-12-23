@@ -1,0 +1,12 @@
+#!/bin/sh
+# analogue of alsa-watchdog, but for the whole daemon.
+# Local supervisor only: no systemd, no root, no PID files.
+# arouted itself retries failed/removed PCM devices.
+while :; do
+    if AUDIOROUTE_NO_START=1 aroute ping >/dev/null 2>&1; then
+        sleep 5
+        continue
+    fi
+    arouted -f
+    sleep 2
+done

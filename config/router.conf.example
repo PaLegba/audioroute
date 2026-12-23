@@ -1,0 +1,29 @@
+# ~/.config/audioroute/router.conf
+# Loaded by arouted at startup. Commands are the same as in aroute.
+# Names/CARD values are from this machine - replace them with yours: aroute devices
+
+# Named outputs:
+# sink builtin plughw:CARD=PCH,DEV=0
+# sink hdmi    plughw:CARD=NVidia,DEV=3
+# sink usb     plughw:CARD=CODEC,DEV=0
+# sink bt      bluealsa:DEV=5C:EB:68:E2:C8:75,PROFILE=a2dp
+
+# Per-side buffer in ms (2..1000). Total latency is about 2x.
+latency 20
+
+# Primary output: loopback_tap (application audio) goes here.
+# out usb
+
+# Virtual microphone (PCM virtmic from aroute setup):
+# sink virtmic plughw:CARD=Loopback,DEV=0,SUBDEV=1
+# route plughw:CARD=PCH,DEV=2 virtmic -3
+# route plughw:CARD=CODEC,DEV=0 virtmic -3
+
+# Extra routes and mixing.
+# Explicit route: group add R3; then group route R3 <src> <sink> [dB].
+# Without group route, legacy route lines still work (a group is chosen automatically).
+# route loopback_tap hdmi 0
+# route plughw:CARD=CODEC,DEV=0 usb -6
+# route bluealsa:DEV=5C:EB:68:E2:C8:75,PROFILE=sco usb -3
+# group add R3
+# group route R3 plughw:CARD=CODEC,DEV=0 plughw:CARD=Loopback,DEV=1 0

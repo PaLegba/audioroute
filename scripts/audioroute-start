@@ -1,0 +1,62 @@
+#!/bin/sh
+# One entry point for a normal user:
+#   1. check Loopback and ALSA config;
+#   2. start arouted (via aroute status);
+#   3. print the devices found and the current router status.
+# Then the user opens the TUI: bin/atui (or scripts/aurouter).
+set -u
+
+[ -n "${HOME:-}" ] || { echo "HOME is not set" >&2; exit 1; }
+
+self=$0
+case $self in
+*/*) ;;
+*) self=$(command -v -- "$self" 2>/dev/null || echo "$self") ;;
+esac
+root=$(CDPATH= cd -- "$(dirname -- "$self")/.." && pwd)
+
+if [ -x "$root/bin/aroute" ]; then
+    AR="$root/bin/aroute"
+    TUI="$root/bin/atui"
+else
+    AR=aroute
+    TUI=atui
+fi
+
+command -v "$AR" >/dev/null 2>&1 || {
+    echo "aroute not found. Build the project: make"
+    exit 1
+}
+
+if ! grep -qi 'Loopback' /proc/asound/cards 2>/dev/null; then
+    echo "Loopback card not found."
+    echo "Run once: sudo modprobe snd-pcm-oss snd-aloop"
+    exit 1
+fi
+
+cfg1=${XDG_CONFIG_HOME:-$HOME/.config}/alsa/asoundrc
+cfg2=$HOME/.asoundrc
+cfg3=/etc/asound.conf
+if ! grep -qs 'pcm.loopback_tap' "$cfg1" "$cfg2" "$cfg3"; then
+    echo "ALSA config for the router is not installed."
+    echo "Run once: $AR setup"
+    echo "If you already have ~/.asoundrc: $AR setup --force"
+    exit 1
+fi
+
+echo "=== Devices found ==="
+"$AR" devices || exit 1
+
+echo
+echo "=== Router status ==="
+if ! env -u AUDIOROUTE_NO_START "$AR" status; then
+    echo
+    echo "Failed to start arouted."
+    echo "Start manually: $root/bin/arouted -f -v"
+    exit 1
+fi
+
+echo
+echo "In atui: [MON] monitor (cava) - OUTPUTS panel (not ROUTES)."
+echo "Controls: $TUI"
+echo "  o - primary output, i - input, a - route, s - save, q - quit"
